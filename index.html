@@ -25,9 +25,6 @@ button:focus-visible{outline:5px solid #e9a100;outline-offset:5px}
 #msg{position:absolute;left:104px;right:420px;top:866px;font-size:25px}
 .btn{font:inherit;font-size:31px;background:var(--n);color:#fff;border:0;border-radius:10px;padding:10px 26px;box-shadow:1px 3px 5px #0005;cursor:pointer}
 .btn:disabled{background:#86899b;cursor:default}
-#end{position:absolute;right:150px;top:930px;transform:scale(1);transition:transform .2s cubic-bezier(.22,1,.36,1),box-shadow .2s ease,background-color .2s ease}
-#end:not(:disabled):hover{transform:scale(1.08);box-shadow:0 14px 30px #0006;background:#222b5c}
-#end:not(:disabled):active{transform:scale(.94);box-shadow:0 4px 10px #0005;background:#101530;transition-duration:.08s}
 #bar{position:absolute;left:592px;width:866px;top:1010px;height:24px;border-radius:12px;background:#e0e0e0}
 #bar i{display:block;height:100%;width:0;border-radius:12px;background:var(--n);transition:width .5s}
 #fin{position:absolute;inset:0;background:var(--bg);padding:110px 120px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:36px;text-align:center;font-size:30px;line-height:1.5}
@@ -68,7 +65,7 @@ button:focus-visible{outline:5px solid #e9a100;outline-offset:5px}
 .p #intro{left:70px;right:30px;top:220px;font-size:27px}
 .p #grid{left:70px;right:30px;top:390px;grid-template-columns:repeat(2,338px);grid-auto-rows:190px;row-gap:24px}
 .p #msg{left:70px;right:30px;top:1240px}
-.p #count{left:70px;top:1330px}.p #end{right:30px;top:1320px}
+.p #count{left:70px;top:1330px}
 .p #bar{left:70px;width:700px;top:1392px;height:14px}
 .p #fin{padding:50px 40px;font-size:27px;gap:26px}
 .p .p1-copy{left:70px;right:30px;top:200px;font-size:32px;gap:26px}
@@ -83,7 +80,7 @@ button:focus-visible{outline:5px solid #e9a100;outline-offset:5px}
 .p .nav-btn{width:68px;height:68px;bottom:34px}
 .p .nav-btn.prev{left:62px}.p .nav-btn.next{right:26px}
 .p .pbar{left:156px;width:524px;bottom:61px;height:14px}
-@media (prefers-reduced-motion:reduce){.in,#bar i,#go-p2,#go-p3,#end{transition:none}}
+@media (prefers-reduced-motion:reduce){.in,#bar i,#go-p2,#go-p3{transition:none}}
 </style></head><body>
 <main id="s">
 <section id="p1" class="pg" aria-label="Introduction Partie 3">
@@ -113,7 +110,6 @@ button:focus-visible{outline:5px solid #e9a100;outline-offset:5px}
 <div id="grid"></div>
 <p id="msg" aria-live="polite"></p>
 <p id="count"></p>
-<button id="end" class="btn">Terminer</button>
 <div id="bar"><i></i></div>
 <section id="fin" hidden></section>
 </section>
@@ -135,17 +131,17 @@ function start(){
   const b=document.createElement("button");b.className="c";b.type="button";b.ariaLabel="Carte "+(n+1)+", face cachée";
   b.innerHTML='<span class="in" aria-hidden="true"><span class="f b"><svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2l4 4-4 4M3 11v-1a4 4 0 014-4h14M7 22l-4-4 4-4M21 13v1a4 4 0 01-4 4H3"/></svg></span><span class="f v">'+c.h+'</span></span>';
   b.onclick=()=>flip(b,c,n);return b}));
- $("msg").textContent="";$("end").disabled=true;$("fin").hidden=true;maj();
+ $("msg").textContent="";$("fin").hidden=true;maj();
 }
 function maj(){$("count").textContent="Paires trouvées : "+found+" / 4";document.querySelector("#bar i").style.width=found*25+"%"}
 function flip(b,c,n){
  if(lock||b.classList.contains("on"))return;
- b.classList.add("on");b.ariaLabel="Carte "+(n+1)+", "+c.l;$("end").disabled=false;$("msg").textContent="";
+ b.classList.add("on");b.ariaLabel="Carte "+(n+1)+", "+c.l;$("msg").textContent="";
  open.push({b,c,n});if(open.length<2)return;
  const[x,y]=open;open=[];
  if(x.c.i===y.c.i){
   [x,y].forEach(o=>{o.b.classList.add("ok");o.b.ariaLabel+=", paire validée"});found++;maj();
-  $("msg").textContent=found<4?"Bonne association : "+P[x.c.i][0]+".":"Les 4 paires sont trouvées. Cliquez sur « Terminer ».";
+  $("msg").textContent=found<4?"Bonne association : "+P[x.c.i][0]+".":"Les 4 paires sont trouvées.";
  }else{
   lock=true;x.b.classList.add("ko");y.b.classList.add("ko");$("msg").textContent="Ces deux cartes ne vont pas ensemble. Réessayez.";
   timer=setTimeout(()=>{[x,y].forEach(o=>{o.b.classList.remove("on","ko");o.b.ariaLabel="Carte "+(o.n+1)+", face cachée"});lock=false},1400);
@@ -157,7 +153,6 @@ function showPage(id){["p1","p2","p3"].forEach(k=>$(k).hidden=k!==id)}
 $("go-p2").onclick=()=>showPage("p2");
 $("p2-prev").onclick=()=>showPage("p1");
 $("go-p3").onclick=$("p2-next").onclick=()=>showPage("p3");
-$("end").onclick=()=>{$("fin").hidden=false};
 function fit(){const s=$("s"),p=innerWidth<innerHeight*.9;s.classList.toggle("p",p);s.style.transform="translate(-50%,-50%) scale("+Math.min(innerWidth/s.offsetWidth,innerHeight/s.offsetHeight)+")"}
 addEventListener("resize",fit);start();fit();
 </script></body></html>
