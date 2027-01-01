@@ -7,8 +7,6 @@
 html,body{width:100%;height:100%;overflow:hidden;background:var(--bg)}
 body{font-family:M,"Noto Serif",Georgia,serif;color:var(--n)}
 #s{position:absolute;left:50%;top:50%;width:1920px;height:1080px;background:var(--bg)}
-#band{position:absolute;inset:0 auto 0 0;width:40px;background:var(--cuir) center/260px}
-h1{position:absolute;right:122px;top:30px;font-size:31px}
 .badge{position:absolute;left:104px;top:90px;background:var(--n);color:#fff;border-radius:10px;padding:18px 16px;font-size:25px;display:flex;gap:30px;align-items:center}
 .badge i{width:46px;height:46px;border-radius:50%;background:#fff;color:var(--n);font:700 30px/46px sans-serif;text-align:center}
 #intro{position:absolute;left:104px;right:80px;top:215px;font-size:30px;line-height:1.5}
@@ -27,17 +25,45 @@ button:focus-visible{outline:5px solid #e9a100;outline-offset:5px}
 #msg{position:absolute;left:104px;right:420px;top:866px;font-size:25px}
 .btn{font:inherit;font-size:31px;background:var(--n);color:#fff;border:0;border-radius:10px;padding:10px 26px;box-shadow:1px 3px 5px #0005;cursor:pointer}
 .btn:disabled{background:#86899b;cursor:default}
-#end{position:absolute;right:150px;top:930px}
+#end{position:absolute;right:150px;top:930px;transform:scale(1);transition:transform .2s cubic-bezier(.22,1,.36,1),box-shadow .2s ease,background-color .2s ease}
+#end:not(:disabled):hover{transform:scale(1.08);box-shadow:0 14px 30px #0006;background:#222b5c}
+#end:not(:disabled):active{transform:scale(.94);box-shadow:0 4px 10px #0005;background:#101530;transition-duration:.08s}
 #bar{position:absolute;left:592px;width:866px;top:1010px;height:24px;border-radius:12px;background:#e0e0e0}
 #bar i{display:block;height:100%;width:0;border-radius:12px;background:var(--n);transition:width .5s}
-#fin{position:absolute;inset:0 0 0 40px;background:var(--bg);padding:110px 120px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:36px;text-align:center;font-size:30px;line-height:1.5}
+#fin{position:absolute;inset:0;background:var(--bg);padding:110px 120px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:36px;text-align:center;font-size:30px;line-height:1.5}
 #fin[hidden]{display:none}
 #fin h2{font-size:46px}
 #fin ul{list-style:disc;padding-left:1.2em;text-align:left;display:grid;gap:18px}
 #fin p,#fin ul,#fin li,#fin li b{font-size:32px}
+.pg{position:absolute;inset:0}
+.pg[hidden]{display:none}
+/* page 1 */
+.p1-copy{position:absolute;left:85px;right:45px;top:175px;display:flex;flex-direction:column;align-items:center;text-align:center;font-size:48px;line-height:1.45;gap:14px}
+.p1-copy .p1-q{margin-top:78px;font-size:50px}
+#go-p2{position:absolute;left:50%;top:864px;transform:translateX(-50%) scale(1);font:inherit;font-size:32px;background:var(--n);color:#fff;border:0;border-radius:16px;padding:18px 34px;display:inline-flex;align-items:center;gap:48px;box-shadow:2px 6px 12px #0004;cursor:pointer;white-space:nowrap;transition:transform .2s cubic-bezier(.22,1,.36,1),box-shadow .2s ease,background-color .2s ease}
+#go-p2:hover{transform:translateX(-50%) scale(1.08);box-shadow:0 14px 30px #0006;background:#222b5c}
+#go-p2:active{transform:translateX(-50%) scale(.94);box-shadow:0 4px 10px #0005;background:#101530;transition-duration:.08s}
+/* page 2 */
+.p2-lead{position:absolute;left:104px;right:80px;top:196px;font-size:35px;line-height:1.38}
+.p2-lead u{text-underline-offset:5px;text-decoration-thickness:2px}
+.p2-q{position:absolute;left:104px;right:80px;top:324px;font-size:34px;line-height:1.35}
+.p2-sub{position:absolute;left:104px;right:80px;top:412px;font-size:32px;line-height:1.35}
+.p2-wrap{position:absolute;left:298px;right:174px;top:524px;height:390px}
+.p2-grid{display:grid;grid-template-columns:repeat(4,290px);justify-content:space-between;grid-auto-rows:164px;row-gap:62px}
+.p2-card{position:relative;border:2px solid var(--n);border-radius:24px;background:var(--cuir) center/cover;box-shadow:3px 8px 8px #0004}
+.p2-card svg{position:absolute;right:16px;bottom:10px}
+#go-p3{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(1);font:inherit;font-size:66px;background:var(--n);color:#fff;border:0;border-radius:18px;padding:24px 52px;box-shadow:0 8px 20px #0005;cursor:pointer;transition:transform .2s cubic-bezier(.22,1,.36,1),box-shadow .2s ease,background-color .2s ease}
+#go-p3:hover{transform:translate(-50%,-50%) scale(1.08);box-shadow:0 14px 30px #0006;background:#222b5c}
+#go-p3:active{transform:translate(-50%,-50%) scale(.94);box-shadow:0 4px 10px #0005;background:#101530;transition-duration:.08s}
+/* bottom slide nav */
+.nav-btn{position:absolute;bottom:26px;width:88px;height:88px;border-radius:50%;background:var(--n);color:#fff;border:0;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:1px 4px 10px #0004}
+.nav-btn.prev{left:62px}
+.nav-btn.next{right:58px}
+.nav-btn:disabled{opacity:.9;cursor:default}
+.pbar{position:absolute;left:560px;width:860px;bottom:48px;height:24px;border-radius:12px;background:#e0e0e0}
+.pbar i{display:block;height:100%;border-radius:12px;background:var(--n)}
 /* portrait (mobile) */
 .p#s{width:800px;height:1420px}
-.p h1{left:70px;right:24px;top:22px;font-size:27px}
 .p .badge{left:70px;top:120px}
 .p #intro{left:70px;right:30px;top:220px;font-size:27px}
 .p #grid{left:70px;right:30px;top:390px;grid-template-columns:repeat(2,338px);grid-auto-rows:190px;row-gap:24px}
@@ -45,11 +71,43 @@ button:focus-visible{outline:5px solid #e9a100;outline-offset:5px}
 .p #count{left:70px;top:1330px}.p #end{right:30px;top:1320px}
 .p #bar{left:70px;width:700px;top:1392px;height:14px}
 .p #fin{padding:50px 40px;font-size:27px;gap:26px}
-@media (prefers-reduced-motion:reduce){.in,#bar i{transition:none}}
+.p .p1-copy{left:70px;right:30px;top:200px;font-size:32px;gap:26px}
+.p .p1-copy .p1-q{margin-top:60px;font-size:34px}
+.p #go-p2{top:1080px;font-size:27px;gap:24px;padding:16px 26px}
+.p .p2-lead{left:70px;right:30px;top:220px;font-size:26px}
+.p .p2-q{left:70px;right:30px;top:380px;font-size:26px}
+.p .p2-sub{left:70px;right:30px;top:510px;font-size:24px}
+.p .p2-wrap{left:70px;right:30px;top:590px;height:660px}
+.p .p2-grid{grid-template-columns:repeat(2,338px);grid-auto-rows:150px;row-gap:20px}
+.p #go-p3{font-size:48px;padding:20px 42px}
+.p .nav-btn{width:68px;height:68px;bottom:34px}
+.p .nav-btn.prev{left:62px}.p .nav-btn.next{right:26px}
+.p .pbar{left:156px;width:524px;bottom:61px;height:14px}
+@media (prefers-reduced-motion:reduce){.in,#bar i,#go-p2,#go-p3,#end{transition:none}}
 </style></head><body>
 <main id="s">
-<div id="band"></div>
-<h1>Partie 3 : Comment se protéger efficacement au quotidien&nbsp;?</h1>
+<section id="p1" class="pg" aria-label="Introduction Partie 3">
+<div class="p1-copy">
+<p>Jusqu'à présent, nous avons vu que les diisocyanates ne sont pas systématiquement présents dans toutes les colles PU et tous les durcisseurs.</p>
+<p>Nous avons également vu que ces substances peuvent présenter des risques pour la santé, notamment en cas d'expositions répétées pouvant entraîner une sensibilisation respiratoire ou cutanée.</p>
+<p class="p1-q">Comment se protéger concrètement&nbsp;?</p>
+</div>
+<button id="go-p2" type="button"><span>Vérifier d’abord ses produits</span><svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+</section>
+<section id="p2" class="pg" hidden aria-label="Présentation Vérifier">
+<div class="badge"><i>✓</i>1. Vérifier</div>
+<p class="p2-lead">La première étape consiste donc toujours <u>à vérifier les informations disponibles</u> sur le produit utilisé afin de savoir si des diisocyanates sont présents.</p>
+<p class="p2-q">Quelles sources d’informations dois-je consulter pour vérifier si mon produit contient des diisocyanates&nbsp;?</p>
+<p class="p2-sub">Cliquez sur le bouton “Agrandir”</p>
+<div class="p2-wrap">
+<div id="p2-grid" class="p2-grid" aria-hidden="true"></div>
+<button id="go-p3" type="button">Agrandir</button>
+</div>
+<button id="p2-prev" class="nav-btn prev" type="button" aria-label="Page précédente"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg></button>
+<div class="pbar" aria-hidden="true"><i style="width:25%"></i></div>
+<button id="p2-next" class="nav-btn next" type="button" aria-label="Page suivante"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+</section>
+<section id="p3" class="pg" hidden>
 <div class="badge"><i>✓</i>1. Vérifier</div>
 <p id="intro">Cliquez sur les cartes pour les retourner et associez l’image et le nom de la source d’information correspondante.</p>
 <div id="grid"></div>
@@ -64,6 +122,7 @@ button:focus-visible{outline:5px solid #e9a100;outline-offset:5px}
 <li><b>l'inhalation</b>.</li>
 </ul>
 <p>Elles permettent ainsi de réduire les <b>risques</b> à <b>court terme</b> (irritations, projections, difficultés respiratoires) mais également les <b>risques</b> à <b>long terme</b> comme la sensibilisation ou l'asthme professionnel.</p>
+</section>
 </section>
 </main>
 <script>
@@ -99,6 +158,12 @@ function flip(b,c,n){
   timer=setTimeout(()=>{[x,y].forEach(o=>{o.b.classList.remove("on","ko");o.b.ariaLabel="Carte "+(o.n+1)+", face cachée"});lock=false},1400);
  }
 }
+const flipIcon='<svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2l4 4-4 4M3 11v-1a4 4 0 014-4h14M7 22l-4-4 4-4M21 13v1a4 4 0 01-4 4H3"/></svg>';
+$("p2-grid").innerHTML=Array(8).fill('<div class="p2-card">'+flipIcon+'</div>').join("");
+function showPage(id){["p1","p2","p3"].forEach(k=>$(k).hidden=k!==id)}
+$("go-p2").onclick=()=>showPage("p2");
+$("p2-prev").onclick=()=>showPage("p1");
+$("go-p3").onclick=$("p2-next").onclick=()=>showPage("p3");
 $("end").onclick=()=>{$("fin").hidden=false};
 function fit(){const s=$("s"),p=innerWidth<innerHeight*.9;s.classList.toggle("p",p);s.style.transform="translate(-50%,-50%) scale("+Math.min(innerWidth/s.offsetWidth,innerHeight/s.offsetHeight)+")"}
 addEventListener("resize",fit);start();fit();
